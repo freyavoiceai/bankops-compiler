@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "card-delivery-status",
+  "sources": [
+    {"id": "policy-card-status", "decision": "The synthetic service may check the delivery status of a signed-in customer's card after successful identity verification."},
+    {"id": "design-review", "decision": "Tell callers a status check requires verification, perform the status lookup, and then end the flow. End the interaction if verification or lookup fails."}
+  ],
+  "conflicts": [],
+  "steps": [
+    {"id": "intro", "kind": "say", "source": "design-review", "text": "To check your card delivery status, we first need to verify your identity."},
+    {"id": "verify", "kind": "verify_identity", "source": "policy-card-status"},
+    {"id": "lookup", "kind": "call", "tool": "card.delivery_status", "source": "policy-card-status"},
+    {"id": "done", "kind": "end", "source": "design-review"}
+  ]
+}
